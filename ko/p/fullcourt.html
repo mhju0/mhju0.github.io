@@ -49,7 +49,7 @@
 <ol class="walk"><li><b>일정 수집</b><p>예약 실행이 매일 경기 일정과 결과를 받아 옵니다. 실행 요청은 비밀 토큰을 시간 차이가 드러나지 않는 방식으로 비교해 확인합니다.</p></li><li><b>휴식 · 이동 계산</b><p>경기 일정에서 팀별 휴식일과 도시 간 이동 거리를 계산하고, 팀 일정과 경기 상세를 연결합니다.</p></li><li><b>저장</b><p>경기 한 건을 갱신할 때 READ COMMITTED 트랜잭션에서 그 행을 잠급니다. 여러 행을 잠글 때는 경기 ID 순서로 잠가 교착 상태가 생기지 않게 했습니다.</p></li><li><b>화면</b><p>지난 시즌 응답은 CDN에 한 시간, 시즌 중 응답은 60초 동안 보관합니다. 요청 값은 Zod 스키마로 검사하고 틀리면 400을 돌려줍니다.</p></li></ol>
 </section>
 <p class="scope">휴식 지표는 과거 경기의 경향이며, 휴식이 승패의 원인이라는 뜻은 아닙니다.</p>
-<nav class="pager" aria-label="다른 프로젝트"><a href="filing-digest.html">← Filing Digest</a><a href="mammacare.html">Mammacare →</a></nav>
+<nav class="pager" aria-label="다른 프로젝트"><a href="filing-footnote.html">← Filing Footnote</a><a href="mammacare.html">Mammacare →</a></nav>
 </main>
 </div>
 <script src="../../site.js"></script>

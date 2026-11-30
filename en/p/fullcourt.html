@@ -49,7 +49,7 @@
 <ol class="walk"><li><b>Schedule collection</b><p>A scheduled job fetches game schedules and results every day. The trigger request is verified by comparing a secret token in constant time.</p></li><li><b>Rest · Travel</b><p>Rest days per team and travel distance between cities are calculated from the schedule, and team schedules are linked to game details.</p></li><li><b>Storage</b><p>Updating a game locks its row inside a READ COMMITTED transaction. When several rows are locked, they are locked in game-ID order so that no deadlock can occur.</p></li><li><b>Pages</b><p>Responses for past seasons are cached on the CDN for an hour, and in-season responses for 60 seconds. Request values are validated with Zod schemas, and invalid ones get a 400.</p></li></ol>
 </section>
 <p class="scope">Rest indicators do not guarantee wins, and historical associations are not causal effects of rest.</p>
-<nav class="pager" aria-label="Other projects"><a href="filing-digest.html">← Filing Digest</a><a href="mammacare.html">Mammacare →</a></nav>
+<nav class="pager" aria-label="Other projects"><a href="filing-footnote.html">← Filing Footnote</a><a href="mammacare.html">Mammacare →</a></nav>
 </main>
 </div>
 <script src="../../site.js"></script>
