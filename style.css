@@ -21,6 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* EN/KO, theme toggle and Contact: one quiet outlined style, 36px tall with a 44px hit area */
 .nav nav a.lg,.nav nav a.cta,.nav .tg{position:relative;min-height:36px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--sub);font-size:13.5px;font-weight:700;transition:transform .16s var(--ease-out),background .14s ease,color .14s ease}
 .nav nav a.lg::before,.nav nav a.cta::before,.nav .tg::before{content:"";position:absolute;inset:-4px -2px}
+.nav .tg::before{inset:-4px}
 .nav .tg{width:36px;padding:0;display:none;align-items:center;justify-content:center}
 .nav .tg:active{transform:scale(.94)}
 .js .nav .tg{display:inline-flex}
@@ -148,7 +149,7 @@ h1 .mid-dot{margin:0 .2em}
 .av::after{content:"";position:absolute;inset:-8px -4px}
 .av::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--live)}
 .av:focus-visible{outline:2px solid var(--live);outline-offset:2px}
-.go{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--soft);color:var(--blue);flex:none;transition:transform .25s var(--ease-out),background .25s,color .25s}
+.go{position:relative;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:var(--soft);color:var(--blue);flex:none;transition:transform .25s var(--ease-out),background .25s,color .25s}
 .go svg{transition:transform .25s var(--ease-out)}
 .tog{display:none;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;min-height:52px;border:1px dashed var(--rule);border-radius:14px;background:transparent;color:var(--blue);font-size:15px;font-weight:700;line-height:1;transition:background .2s,border-color .2s}
 .js .tog{display:flex}
