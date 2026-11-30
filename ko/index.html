@@ -22,7 +22,7 @@
 <header class="nav">
 <a class="me" href="index.html">주민현</a>
 <nav aria-label="주 메뉴">
-<a href="index.html#projects">프로젝트</a>
+<a class="pj" href="index.html#projects">프로젝트</a>
 <a class="lg" href="../en/index.html" lang="en" hreflang="en" aria-label="Read in English">EN</a>
 <button class="tg" type="button" aria-label="밝은 모드와 어두운 모드 전환"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <a class="cta" href="index.html#contact">연락처</a>
@@ -32,95 +32,47 @@
 <section class="hero">
 <h1>인공지능<span class="mid-dot">·</span>데이터 서비스를 만드는 개발자</h1>
 </section>
-<section id="projects" aria-label="프로젝트">
-<article class="card">
-<p class="kind">웹 · AI · 2인 팀 프로젝트 · 2026.10–2026.11<span class="st"><span class="dot off"></span>출시 전 데모</span></p>
-<h2><a href="p/jobfit.html">취업핏</a></h2>
-<p class="pd">조건별로 왜 맞는지 보여 주는 채용공고 추천 웹</p>
-<p class="stk"><span>TypeScript ·</span> <span>React ·</span> <span>Firebase</span></p>
-<ul class="nums"><li><b>3.2→1.4초</b><span>지역 공고 검증<small>로컬 1회 측정</small></span></li><li><b>1,000회</b><span>AI 호출 하루 상한</span></li><li><b>4개</b><span>App Check를 적용한 AI 함수</span></li></ul>
-</article>
-<article class="card">
-<p class="kind">iPhone 앱 · AI · 개인 프로젝트 · 2026.07–2026.11<span class="st"><span class="dot off"></span>출시 준비 중</span></p>
-<h2><a href="p/filing-footnote.html">Filing Footnote</a></h2>
-<p class="pd"><span class="nb">한국·미국</span> 기업 공시를 쉬운 말로 풀어 주는 앱</p>
-<p class="stk"><span>Swift · SwiftUI ·</span> <span>Python ·</span> <span>PostgreSQL · SQLite ·</span> <span>Groq API</span></p>
-<ul class="nums two"><li><b>112</b><span>비교 사례<small><span class="nb">Python·Swift</span> 양쪽에서 실행</small></span></li><li><b>2곳</b><span>공시 출처<small><span class="nb">DART·SEC</span></small></span></li></ul>
-</article>
-<article class="card">
-<p class="kind">웹 · 데이터 · 개인 프로젝트 · 2026.03–2026.11<span class="st"><span class="dot"></span>운영 중</span></p>
-<h2><a href="p/fullcourt.html">FullCourt</a></h2>
-<p class="pd">NBA 팀의 휴식일과 이동 거리를 비교하는 사이트</p>
-<p class="stk"><span>TypeScript ·</span> <span>Next.js ·</span> <span>PostgreSQL ·</span> <span>Drizzle ORM ·</span> <span>scikit-learn</span></p>
-<ul class="nums"><li><b>783건</b><span>원자료로 보완한 연장전 기록</span></li><li><b>346건</b><span>NBA 박스스코어로 추가 수정한 연장전 기록</span></li><li><b>51,695</b><span>저장된 경기<small>예정 일정 포함</small></span></li></ul>
-</article>
-<article class="card">
-<p class="kind">웹 · AI · 팀 프로젝트 · 2026.05–2026.06</p>
-<h2><a href="p/mammacare.html">Mammacare</a></h2>
-<p class="pd">아기 알레르기 기록과 AI 이유식 식단 앱</p>
-<p class="stk"><span>FastAPI ·</span> <span>PostgreSQL ·</span> <span>Azure OpenAI ·</span> <span>React</span></p>
-<ul class="nums two"><li><b>우수상</b><span>아카데미 최종 발표 2위</span></li><li><b>5인 팀</b><span>팀장<small>코드 검토와 병합</small></span></li></ul>
-</article>
-
-<div class="rows">
-<details>
-<summary><b>오늘비</b><span>TypeScript · Next.js · PostgreSQL</span><em class="st"><span class="dot"></span>운영 중</em><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></summary>
-<div class="in">
-<p class="pd">다섯 날씨 서비스의 비 예보를 비교하는 사이트</p>
-<div class="hf"><div class="n">예보 수집<small>다섯 서비스</small></div><i class="l"></i><div class="n">저장<small>발표 당시 그대로</small></div><i class="l"></i><div class="n">관측 대조<small>기상청 97개 지점</small></div><i class="l"></i><div class="n">가중 합산<small>Brier 점수</small></div></div>
-<ul class="facts"><li>발표 당시의 예보는 <b>덮어쓰지 않고</b> 그대로 보존</li><li>기상청 <b>97개 지점</b>의 실제 관측과 대조</li></ul>
-<div class="acts"><a class="btn s" href="p/raintoday.html" aria-label="오늘비 · 자세히 보기">자세히 보기 →</a><a class="btn s" href="https://raintoday.vercel.app" target="_blank" rel="noreferrer">사이트 열기<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a><a class="btn s" href="https://github.com/mhju0/raintoday" target="_blank" rel="noreferrer">코드<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></div>
+<div class="lh" id="projects"><h2>PROJECTS</h2></div>
+<div class="list">
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.9 2 1.9 10.4 0 12.4M8 1.8c-1.9 2-1.9 10.4 0 12.4"/></g></svg>웹</span></div><div class="hd"><h3><a class="main" href="p/jobfit.html">취업핏</a></h3><a class="av" href="https://jobfit-dev-143b3.web.app" target="_blank" rel="noopener" aria-label="취업핏 데모 열기 (새 탭)">데모 열기 <svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
+<p class="what">이력서나 희망 조건에 맞는 채용공고를 점수 순으로 보여 주는 웹</p><p class="why">공고마다 내 조건과 맞는 정도를 100점 만점으로 매기고, 채팅으로 말한 조건은 확인한 뒤 반영합니다.</p><ul class="kw"><li>브라우저 SHA-256 재검증</li><li>AI 호출 하루 1,000회 상한</li><li>2인 팀</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="1.5" width="8" height="13" rx="2"/><path d="M7 12.2h2" stroke-linecap="round"/></g></svg>iPhone · iPad · Mac</span></div><div class="hd"><h3><a class="main" href="p/filing-footnote.html">Filing Footnote</a></h3></div>
+<p class="what"><span class="nb">한국·미국</span> 기업 공시를 쉬운 말로 풀어 주는 앱</p><p class="why">해설을 믿기 전에 원문으로 직접 확인할 수 있게 합니다.</p><ul class="kw"><li>모델 요약 수치 차단 검사기</li><li>규칙 기반 원문 문장 대조</li><li>Python·Swift 결과 일치 112건</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.9 2 1.9 10.4 0 12.4M8 1.8c-1.9 2-1.9 10.4 0 12.4"/></g></svg>웹</span></div><div class="hd"><h3><a class="main" href="p/fullcourt.html">FullCourt</a></h3><a class="av" href="https://fullcourt.fyi/" target="_blank" rel="noopener" aria-label="FullCourt 사이트 열기 (새 탭)">사이트 열기 <svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
+<p class="what">NBA 팀의 휴식일과 이동 거리를 비교하는 사이트</p><p class="why">경기마다 두 팀의 휴식과 이동을 계산해 나란히 비교합니다.</p><ul class="kw"><li>트랜잭션 행 잠금</li><li>교착 방지 잠금 순서</li><li>누락 연장전 기록 783건 보완</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.9 2 1.9 10.4 0 12.4M8 1.8c-1.9 2-1.9 10.4 0 12.4"/></g></svg>웹</span></div><div class="hd"><h3><a class="main" href="p/mammacare.html">Mammacare</a></h3></div>
+<p class="what">아기 알레르기 기록과 AI 이유식 식단 앱</p><p class="why">이유식을 시작하면 새 재료와 알레르기 반응을 꾸준히 기록하기가 어렵습니다.</p><ul class="kw"><li>확정 알레르기 재료는 모델 호출 전 제외</li><li>교육 과정 5인 팀</li><li>우수상(2위)</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.9 2 1.9 10.4 0 12.4M8 1.8c-1.9 2-1.9 10.4 0 12.4"/></g></svg>웹</span></div><div class="hd"><h3><a class="main" href="p/raintoday.html">오늘비</a></h3><a class="av" href="https://raintoday.vercel.app" target="_blank" rel="noopener" aria-label="오늘비 사이트 열기 (새 탭)">사이트 열기 <svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
+<p class="what">다섯 날씨 서비스의 비 예보를 비교하는 사이트</p><p class="why">다섯 서비스의 비 예보를 모아 두고, 나중에 실제 관측과 맞춰 봅니다.</p><ul class="kw"><li>덮어쓰지 않는 예보 저장</li><li>Brier 점수 가중 합산</li><li>기상청 97개 지점 관측 대조</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
 </div>
-</details>
-<details>
-<summary><b>Stock Game</b><span>FastAPI · PostgreSQL · React</span><em class="st"><span class="dot"></span>운영 중</em><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></summary>
-<div class="in">
-<p class="pd">가상 자금으로 <span class="nb">한국·미국</span> 주식 투자를 연습하는 게임</p>
-<div class="hf"><div class="n">주문<small>JWT 인증</small></div><i class="l"></i><div class="n">행 잠금<small>FOR UPDATE</small></div><i class="l"></i><div class="n">체결<small>동시성 테스트</small></div><i class="l"></i><div class="n">자산 기록<small>매시간</small></div></div>
-<ul class="facts"><li>잔고 확인과 차감을 <b>행 잠금</b>으로 한 번에 처리</li><li>실제 PostgreSQL에서 동시성 테스트 케이스 <b>17개</b></li></ul>
-<div class="acts"><a class="btn s" href="p/stock-game.html" aria-label="Stock Game · 자세히 보기">자세히 보기 →</a><a class="btn s" href="https://stock-game-gray.vercel.app" target="_blank" rel="noreferrer">사이트 열기<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a><a class="btn s" href="https://github.com/mhju0/stock-game" target="_blank" rel="noreferrer">코드<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></div>
-</div>
-</details>
-<details>
-<summary><b>Allergy Tracker</b><span>React Native · Expo · SQLite</span><em class="st"><span class="dot"></span>App Store</em><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></summary>
-<div class="in">
-<p class="pd">아기가 처음 먹은 재료와 반응을 기록하는 앱</p>
-<div class="hf"><div class="n">관찰 시작<small>한 번에 하나</small></div><i class="l"></i><div class="n">매일 기록<small>같은 날 한 번</small></div><i class="l"></i><div class="n">관찰 종료<small>조건부 갱신</small></div><i class="l"></i><div class="n">상태 계산<small>기록에서 계산</small></div></div>
-<ul class="facts"><li>재료 상태는 저장하지 않고 <b>기록에서 계산</b></li><li>관찰은 <b>한 번에 하나</b>만 진행되도록 트랜잭션에서 검사</li></ul>
-<div class="acts"><a class="btn s" href="p/allergy-tracker.html" aria-label="Allergy Tracker · 자세히 보기">자세히 보기 →</a><a class="btn s" href="https://apps.apple.com/kr/app/id6827961276" target="_blank" rel="noreferrer">App Store<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a><a class="btn s" href="https://github.com/mhju0/allergy-tracker" target="_blank" rel="noreferrer">코드<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></div>
-</div>
-</details>
-<details>
-<summary><b>무한초성</b><span>Spring Boot · PostgreSQL · SwiftUI</span><em class="st"><span class="dot"></span>App Store</em><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></summary>
-<div class="in">
-<p class="pd">초성 두 개에 맞는 두 글자 명사를 60초 동안 찾는 단어 게임</p>
-<div class="hf"><div class="n">한 판<small>60초 · 오프라인</small></div><i class="l"></i><div class="n">대기열<small>기기에 저장</small></div><i class="l"></i><div class="n">제출<small>SHA-256 키</small></div><i class="l"></i><div class="n">저장<small>PostgreSQL · Flyway</small></div></div>
-<ul class="facts"><li>같은 판의 제출은 SHA-256 키로 <b>한 번만 저장</b></li><li>인터넷이 없으면 기기에 쌓아 두었다가 <b>나중에 전송</b></li></ul>
-<div class="acts"><a class="btn s" href="p/infinity-chosung.html" aria-label="무한초성 · 자세히 보기">자세히 보기 →</a><a class="btn s" href="https://apps.apple.com/kr/app/id6829787196" target="_blank" rel="noreferrer">App Store<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></div>
-</div>
-</details>
-<details>
-<summary><b>Glass Table</b><span>Swift · SwiftUI</span><em class="st"><span class="dot"></span>App Store</em><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></i></summary>
-<div class="in">
-<p class="pd">포커를 처음 배우는 사람을 위한 연습 앱</p>
-<div class="hf"><div class="n">문제 생성<small>시드 고정</small></div><i class="l"></i><div class="n">승률 계산<small>모든 경우</small></div><i class="l"></i><div class="n">복습 일정<small>FSRS-6</small></div><i class="l"></i><div class="n">저장<small>원자적 쓰기</small></div></div>
-<ul class="facts"><li>승률은 표본 추정 대신 <b>모든 경우를 세어</b> 계산</li><li>저장에 실패하면 <b>진행 상태를 넘기지 않음</b></li></ul>
-<div class="acts"><a class="btn s" href="p/glass-table.html" aria-label="Glass Table · 자세히 보기">자세히 보기 →</a><a class="btn s" href="https://apps.apple.com/kr/app/id6818035006" target="_blank" rel="noreferrer">App Store<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a><a class="btn s" href="https://github.com/mhju0/glass-table" target="_blank" rel="noreferrer">코드<svg class="out" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></div>
-</div>
-</details>
-
-</div>
-</section>
+<div class="more" id="more"><div><div class="list">
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.9 2 1.9 10.4 0 12.4M8 1.8c-1.9 2-1.9 10.4 0 12.4"/></g></svg>웹</span></div><div class="hd"><h3><a class="main" href="p/stock-game.html">Stock Game</a></h3><a class="av" href="https://stock-game-gray.vercel.app" target="_blank" rel="noopener" aria-label="Stock Game 사이트 열기 (새 탭)">사이트 열기 <svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
+<p class="what">가상 자금으로 <span class="nb">한국·미국</span> 주식 투자를 연습하는 게임</p><p class="why">돈을 잃지 않고 투자 판단을 연습할 수 있게 합니다.</p><ul class="kw"><li>FOR UPDATE 행 잠금</li><li>실제 PostgreSQL 동시성 테스트 17개</li><li>선택형 주문 중복 방지 키</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="1.5" width="8" height="13" rx="2"/><path d="M7 12.2h2" stroke-linecap="round"/></g></svg>iPhone</span></div><div class="hd"><h3><a class="main" href="p/allergy-tracker.html">Allergy Tracker</a></h3><a class="av" href="https://apps.apple.com/kr/app/id6827961276" target="_blank" rel="noopener" aria-label="Allergy Tracker App Store (새 탭)">App Store <svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
+<p class="what">아기가 처음 먹은 재료와 반응을 기록하는 앱</p><p class="why">이유식 재료와 반응은 그때그때 적지 않으면 잊기 쉽습니다.</p><ul class="kw"><li>기록에서 계산한 재료 상태</li><li>트랜잭션 안에서 규칙 검사</li><li>기기 내 SQLite</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="1.5" width="8" height="13" rx="2"/><path d="M7 12.2h2" stroke-linecap="round"/></g></svg>iPhone</span></div><div class="hd"><h3><a class="main" href="p/infinity-chosung.html">무한초성</a></h3><a class="av" href="https://apps.apple.com/kr/app/id6829787196" target="_blank" rel="noopener" aria-label="무한초성 App Store (새 탭)">App Store <svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
+<p class="what">초성 두 개로 두 글자 명사를 찾는 60초 단어 게임</p><p class="why">가입도 인터넷 연결도 필요 없이, 열면 바로 원하는 만큼 즐깁니다.</p><ul class="kw"><li>SHA-256 키로 한 판당 한 번 저장</li><li>오프라인 전송 대기열</li><li>Spring Boot · PostgreSQL 서버</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+<article class="it"><div>
+<div class="pfw"><span class="pf"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="1.5" width="8" height="13" rx="2"/><path d="M7 12.2h2" stroke-linecap="round"/></g></svg>iPhone</span></div><div class="hd"><h3><a class="main" href="p/glass-table.html">Glass Table</a></h3><a class="av" href="https://apps.apple.com/kr/app/id6818035006" target="_blank" rel="noopener" aria-label="Glass Table App Store (새 탭)">App Store <svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></div>
+<p class="what">포커를 처음 배우는 사람을 위한 연습 앱</p><p class="why">예제를 보고, 도움을 받아 풀고, 혼자 푸는 순서로 포커를 가르칩니다.</p><ul class="kw"><li>모든 경우를 세는 승률</li><li>FSRS-6 복습 일정</li><li>원자적 파일 쓰기</li></ul></div><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+</div></div></div>
+<button class="tog" type="button" aria-expanded="true" aria-controls="more" data-more="프로젝트 4개 더 보기" data-less="접기"><span>접기</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <section class="quals" aria-label="교육과 자격증">
 <div><h2>교육</h2><ul><li>Microsoft AI 소프트웨어 아카데미 3기</li><li>The University of Texas at Austin</li></ul></div>
 <div><h2>자격증</h2><ul><li>Azure AI Fundamentals (AI-900)</li><li>SQLD</li></ul></div>
 </section>
-<section class="contact" id="contact">
-<h2>연락처</h2>
-<div class="mail"><code>michael.mh.ju@gmail.com</code>
-<div class="btns"><button class="btn p" type="button" data-copy="michael.mh.ju@gmail.com" data-done="복사됨" data-msg="이메일 주소를 복사했습니다">복사</button><a class="btn" href="mailto:michael.mh.ju@gmail.com">메일 보내기</a></div><span class="sr" role="status"></span></div>
-<div class="btns"><a class="btn" href="https://github.com/mhju0" target="_blank" rel="noreferrer">GitHub</a><a class="btn" href="https://www.linkedin.com/in/michael-ju/" target="_blank" rel="noreferrer">LinkedIn</a><a class="btn" href="https://www.instagram.com/mj_devs/" target="_blank" rel="noreferrer">Instagram</a><a class="btn" href="https://velog.io/@mhju" target="_blank" rel="noreferrer">Velog</a></div>
-</section>
+<section class="contact" id="contact"><div class="hd1"><h2>연락처</h2>
+<span class="addr">michael.mh.ju@gmail.com</span>
+<div class="row"><button class="ib p" type="button" data-copy="michael.mh.ju@gmail.com" data-done="복사됨" data-msg="이메일 주소를 복사했습니다"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.5v-.3A1.7 1.7 0 008.8 1.5H3.2a1.7 1.7 0 00-1.7 1.7v5.6a1.7 1.7 0 001.7 1.7h.3"/></g></svg><span>복사</span></button><a class="ib" href="mailto:michael.mh.ju@gmail.com"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M2 4l6 5 6-5"/></g></svg><span>메일 보내기</span></a></div><span class="sr" role="status"></span></div>
+<ul><li><a href="https://github.com/mhju0" target="_blank" rel="noreferrer"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span><b>GitHub</b><small>github.com/mhju0</small></span><svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li><li><a href="https://www.linkedin.com/in/michael-ju/" target="_blank" rel="noreferrer"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="currentColor"/><path d="M4.4 6.6v5M4.4 4.3v.1M7.3 11.6V6.6m0 2.4c0-1.5 3.6-2 3.6.4v2.2" fill="none" stroke="var(--on-icon,#fff)" stroke-width="1.5" stroke-linecap="round"/></svg><span><b>LinkedIn</b><small>in/michael-ju</small></span><svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li><li><a href="https://velog.io/@mhju" target="_blank" rel="noreferrer"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="currentColor"/><path d="M5 5l3 6.2L11 5" fill="none" stroke="var(--on-icon,#fff)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Velog</b><small>velog.io/@mhju</small></span><svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li><li><a href="https://www.instagram.com/mj_devs/" target="_blank" rel="noreferrer"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.8" y="1.8" width="12.4" height="12.4" rx="3.6"/><circle cx="8" cy="8" r="2.9"/></g><circle cx="11.7" cy="4.3" r=".9" fill="currentColor"/></svg><span><b>Instagram</b><small>@mj_devs</small></span><svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li></ul></section>
 
 </main>
 </div>

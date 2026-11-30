@@ -11,15 +11,46 @@
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
   }
+
+  // Home list: rows fade in where scroll-driven animation is missing (CSS hides them until .in is set).
+  var rows = document.querySelectorAll('.it');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.25 });
+    rows.forEach(function (r) { io.observe(r); });
+  } else {
+    rows.forEach(function (r) { r.classList.add('in'); });
+  }
+
+  // Home list: the last projects fold behind one toggle.
+  var tog = document.querySelector('.tog');
+  var more = document.getElementById('more');
+  if (tog && more) {
+    var label = tog.querySelector('span');
+    var set = function (open) {
+      more.classList.toggle('on', open);
+      more.inert = !open;
+      tog.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? tog.dataset.less : tog.dataset.more;
+      if (open) more.querySelectorAll('.it').forEach(function (r) { r.classList.add('in'); });
+    };
+    tog.addEventListener('click', function () { set(tog.getAttribute('aria-expanded') !== 'true'); });
+    set(false);
+  }
+
   document.querySelectorAll('[data-copy]').forEach(function (button) {
-    var label = button.textContent;
-    var box = button.closest('.mail');
+    var box = button.closest('.contact');
+    var text = button.querySelector('span') || button;
+    var label = text.textContent;
     var status = box && box.querySelector('[role=status]');
     function select() {
-      var code = box && box.querySelector('code');
-      if (!code) return;
+      var addr = box && box.querySelector('.addr');
+      if (!addr) return;
       var range = document.createRange();
-      range.selectNodeContents(code);
+      range.selectNodeContents(addr);
       var selection = getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
@@ -27,10 +58,10 @@
     button.addEventListener('click', function () {
       if (!navigator.clipboard) return select();
       navigator.clipboard.writeText(button.dataset.copy).then(function () {
-        button.textContent = button.dataset.done;
+        text.textContent = button.dataset.done;
         if (status) status.textContent = button.dataset.msg;
         setTimeout(function () {
-          button.textContent = label;
+          text.textContent = label;
           if (status) status.textContent = '';
         }, 1600);
       }, select);
