@@ -2,69 +2,74 @@
   var old = /^#project\/([a-z-]+)$/.exec(location.hash);
   if (old && document.querySelector('a[href="p/' + old[1] + '.html"]')) return location.replace('p/' + old[1] + '.html');
   var root = document.documentElement;
-  var toggle = document.querySelector('.tg');
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      var apply = function () { root.dataset.theme = next; };
-      if (document.startViewTransition) document.startViewTransition(apply); else apply();
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-  }
 
-  // Home list: rows fade in where scroll-driven animation is missing (CSS hides them until .in is set).
-  var rows = document.querySelectorAll('.it');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.25 });
-    rows.forEach(function (r) { io.observe(r); });
-  } else {
-    rows.forEach(function (r) { r.classList.add('in'); });
+  // Theme: a saved choice wins; otherwise follow the system setting.
+  var toggle = document.querySelector('.theme');
+  var media = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+  function show(theme) {
+    root.dataset.theme = theme;
+    if (toggle) toggle.setAttribute('aria-pressed', String(theme === 'dark'));
   }
+  show(root.dataset.theme);
+  media.addEventListener('change', function () { if (!saved()) show(media.matches ? 'dark' : 'light'); });
+  if (toggle) toggle.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    show(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
 
-  // Home list: the last projects fold behind one toggle.
-  var tog = document.querySelector('.tog');
-  var more = document.getElementById('more');
-  if (tog && more) {
-    var label = tog.querySelector('span');
-    var set = function (open) {
-      more.classList.toggle('on', open);
-      more.inert = !open;
-      tog.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? tog.dataset.less : tog.dataset.more;
-      if (open) more.querySelectorAll('.it').forEach(function (r) { r.classList.add('in'); });
-    };
-    tog.addEventListener('click', function () { set(tog.getAttribute('aria-expanded') !== 'true'); });
-    set(false);
+  // Language switch: the other language opens at the same place on the page.
+  function marks() { return Array.prototype.slice.call(document.querySelectorAll('main [id], main section, main .captures, footer')); }
+  var lang = document.querySelector('.language');
+  if (lang) lang.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    var spot = { y: 0 };
+    if (scrollY > 0) {
+      var list = marks();
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (r.bottom > 0) { spot = { y: scrollY, id: list[i].id, i: i, top: r.top }; break; }
+      }
+    }
+    try { sessionStorage.setItem('lang-switch', JSON.stringify(spot)); } catch (err) {}
+  });
+  var spot = null;
+  try { spot = JSON.parse(sessionStorage.getItem('lang-switch')); sessionStorage.removeItem('lang-switch'); } catch (e) {}
+  if (spot && spot.y) {
+    var list = marks();
+    var el = (spot.id && document.getElementById(spot.id)) || list[spot.i];
+    scrollTo(0, el ? scrollY + el.getBoundingClientRect().top - spot.top : spot.y);
   }
+  if (root.classList.contains('lang-in')) setTimeout(function () { root.classList.remove('lang-in'); }, 400);
 
-  document.querySelectorAll('[data-copy]').forEach(function (button) {
-    var box = button.closest('.contact');
-    var text = button.querySelector('span') || button;
-    var label = text.textContent;
-    var status = box && box.querySelector('[role=status]');
-    function select() {
-      var addr = box && box.querySelector('.addr');
-      if (!addr) return;
+  // Email: one control copies the address; if the clipboard is unavailable, the address is selected to copy by hand.
+  var copy = document.querySelector('.copy-email');
+  if (copy) {
+    var label = copy.querySelector('.copy-label');
+    var status = document.querySelector('.copy-status');
+    var original = label.textContent;
+    var reset;
+    var manual = function () {
       var range = document.createRange();
-      range.selectNodeContents(addr);
+      range.selectNodeContents(copy.querySelector('.address'));
       var selection = getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-    }
-    button.addEventListener('click', function () {
-      if (!navigator.clipboard) return select();
-      navigator.clipboard.writeText(button.dataset.copy).then(function () {
-        text.textContent = button.dataset.done;
-        if (status) status.textContent = button.dataset.msg;
-        setTimeout(function () {
-          text.textContent = label;
-          if (status) status.textContent = '';
-        }, 1600);
-      }, select);
+      label.textContent = original;
+      status.textContent = copy.dataset.manual;
+    };
+    copy.addEventListener('click', function () {
+      clearTimeout(reset);
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return manual();
+      navigator.clipboard.writeText(copy.dataset.copy).then(function () {
+        label.textContent = copy.dataset.done;
+        status.textContent = copy.dataset.msg;
+        reset = setTimeout(function () {
+          label.textContent = original;
+          status.textContent = '';
+        }, 2400);
+      }, manual);
     });
-  });
+  }
 })();
