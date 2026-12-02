@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 
 /* A language switch fades the new text in; the header, screenshots and background stay put. */
 @media(prefers-reduced-motion:no-preference){
-  .lang-in main :is(small,h1,h2,h3,p,.duo,.action,.back),.lang-in footer :is(h2,.copy-label,.profiles span){animation:lang-in .2s cubic-bezier(.23,1,.32,1)}
+  .lang-in main :is(small,h1,h2,h3,p,.action,.back,.case-link .duo),.lang-in footer :is(h2,.copy-label,.profiles span){animation:lang-in .2s cubic-bezier(.23,1,.32,1)}
 }
 @keyframes lang-in{from{opacity:.35}}
 
