@@ -37,9 +37,8 @@ header nav .duo{justify-items:center;white-space:nowrap}
 .opening{min-height:370px;padding:44px 0;gap:7%}
 .opening h1{font-size:clamp(48px,5.6vw,78px);letter-spacing:-.06em;line-height:1.07;margin:8px 0 15px}
 .feature-text .intro{font-size:clamp(17px,1.65vw,23px);line-height:1.5;max-width:29ch;color:var(--muted)}
-.feature-text .role{font-size:16px;line-height:1.5;color:var(--muted);margin:12px 0 2px;max-width:39ch}
 .blurb{align-items:start}
-.case-link{display:inline-flex;align-items:center;min-height:44px;margin-top:19px;padding:8px 19px;border-radius:28px;background:var(--ink);color:var(--paper);font-weight:650}
+.case-link{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;padding:8px 19px;border-radius:28px;background:var(--ink);color:var(--paper);font-weight:650}
 .case-link .duo{justify-items:center}
 .feature>.art{aspect-ratio:1.68}
 
@@ -136,8 +135,7 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
   .opening{display:flex;flex-direction:column;align-items:stretch;gap:17px;min-height:auto;padding:24px 0}
   .opening h1{font-size:42px;margin:3px 0 6px}
   .feature-text .intro{font-size:16px;max-width:none}
-  .feature-text .role{font-size:14px;margin:7px 0}
-  .case-link{margin-top:8px;font-size:14px}
+  .case-link{margin-top:14px;font-size:14px}
   .opening>.art{aspect-ratio:2.05}
   .editorial-grid{display:block}
   .editorial-grid .editorial-card{display:block;padding:10px 0;border-top:1px solid var(--line);border-radius:0}
