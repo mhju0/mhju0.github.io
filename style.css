@@ -125,8 +125,8 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 }
 @keyframes lang-in{from{opacity:.35}}
 
-@media(max-width:850px){
-  .specialty{order:1;flex-basis:100%;padding:0 0 10px;text-wrap:balance}
+@media(min-width:641px) and (max-width:800px){
+  .opening{grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
 }
 @media(max-width:750px){
   .wrap{width:91%}
@@ -137,6 +137,7 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
   .case .deck{font-size:1.125rem}
 }
 @media(max-width:640px){
+  .specialty{order:1;flex-basis:100%;padding:0 0 10px;text-wrap:balance}
   .opening{display:flex;flex-direction:column;align-items:stretch;gap:17px;min-height:auto;padding:24px 0}
   .opening h1{font-size:clamp(2rem,11vw,2.625rem);margin:3px 0 6px}
   .feature-text .intro{font-size:1rem;max-width:none}
@@ -185,8 +186,7 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 .foot,.copy-email,.choices,.switch{flex-wrap:wrap}
 .foot>div,.copy-email,.address,.feature-text{min-width:0;max-width:100%}
 .address,.case,.feature-text,.list-item,.editorial-card,.profiles{overflow-wrap:anywhere}
-.case h1,.deck,.scope,.role,figcaption,.list-item p,.editorial-card p{text-wrap:pretty}
-.role{margin-top:12px;max-width:45ch}
+.case h1,.deck,.scope,figcaption,.list-item p,.editorial-card p{text-wrap:pretty}
 .choices,.switch{display:flex;align-items:center;gap:6px 18px}
 .choices{margin-top:20px}
 .choices .case-link{margin:0}
@@ -204,7 +204,6 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 }
 @media(max-width:640px){
   .choices{margin-top:12px;gap:4px 12px}
-  .role{font-size:0.9375rem;margin-top:8px}
   .try{font-size:0.875rem}
 }
 @media(max-width:370px){.bar{gap:0 4px}.choices{align-items:flex-start;flex-direction:column}}
