@@ -32,10 +32,14 @@
         if (r.bottom > 0) { spot = { y: scrollY, id: list[i].id, i: i, top: r.top }; break; }
       }
     }
+    var current = document.querySelector('[data-demo] [aria-pressed="true"]');
+    if (current) spot.slide = Array.prototype.indexOf.call(current.parentElement.children, current);
     try { sessionStorage.setItem('lang-switch', JSON.stringify(spot)); } catch (err) {}
   });
   var spot = null;
   try { spot = JSON.parse(sessionStorage.getItem('lang-switch')); sessionStorage.removeItem('lang-switch'); } catch (e) {}
+  // Restore the gallery before measuring the translated page.
+  initGallery(spot && spot.slide);
   if (spot && spot.y) {
     var list = marks();
     var el = (spot.id && document.getElementById(spot.id)) || list[spot.i];
@@ -72,17 +76,16 @@
       }, manual);
     });
   }
-})();
 
-(function () {
   // Only fixed action names and public project IDs leave the component.
   function signal(action, project) {
     window.dispatchEvent(new CustomEvent('portfolio-action', { detail: { action: action, project: project } }));
   }
   var path = location.pathname.match(/\/p\/([a-z-]+)\.html$/);
   var page = path ? path[1].replace(/^guide-/, '') : 'home';
-  var controls = document.querySelector('[data-demo]');
-  if (controls) {
+  function initGallery(slide) {
+    var controls = document.querySelector('[data-demo]');
+    if (!controls) return;
     var figures = controls.nextElementSibling.querySelectorAll('figure');
     var buttons = controls.querySelectorAll('button');
     function show(index) {
@@ -95,11 +98,12 @@
       buttons.forEach(function (button, n) {
         button.addEventListener('click', function () {
           if (button.getAttribute('aria-pressed') === 'true') return;
+          controls.classList.add('changed');
           show(n);
           signal('compare', page);
         });
       });
-      show(0);
+      show(Number.isInteger(slide) && buttons[slide] ? slide : 0);
       controls.hidden = false;
     }
   }
