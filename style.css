@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 .foot h2{font-size:20px}
 .copy-email{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0;background:transparent;color:var(--ink);border:0;font:inherit;cursor:pointer;text-align:left}
 .copy-email,.copy-email *{text-decoration:none}
-.copy-email .address{user-select:all}
+.copy-email .address{user-select:all;text-wrap:balance}
 .copy-label{padding:4px 9px;background:var(--paper);border:1px solid var(--line);border-radius:7px;color:var(--green);font-size:13px;font-weight:650}
 .copy-email:hover .copy-label{border-color:var(--green)}
 .copy-status{display:block;color:var(--muted);font-size:13px;min-height:1.5em}
@@ -101,14 +101,14 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 .case small{display:block;margin-top:23px}
 .case h1{font-size:clamp(36px,4.3vw,64px);letter-spacing:-.055em;line-height:1.14;margin-top:6px}
 .case p,.scope,figcaption{color:var(--muted)}
-.case .deck{font-size:20px;margin:14px 0;max-width:70ch}
-.scope{max-width:75ch}
+.case .deck{font-size:20px;margin:14px 0 6px;max-width:65ch;color:var(--ink)}
+.scope{max-width:68ch;margin-bottom:8px}
 .back,.action{color:var(--green);font-weight:600}
 .action{margin:8px 18px 0 0;border-bottom:1px solid var(--line)}
 .case section,.captures{margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
 .case section>small{margin:0 0 5px}
 .case h2{font-size:clamp(24px,3vw,38px);line-height:1.22;letter-spacing:-.04em;margin-bottom:12px}
-.case .capture-note{font-size:14px;margin:18px 0 -18px}
+.captures+.action{margin-top:20px}
 .captures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
 .captures a{display:block}
 .captures a:focus-visible{outline-offset:3px}
@@ -160,3 +160,44 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 }
 /* The longer wordmark and the four controls need about 364px; below that the Work link (the hero sits right under it) gives way in both languages. */
 @media(max-width:380px){header nav a:first-child{display:none}}
+
+/* The reading order stays intact when the copy control wraps. */
+.foot,.copy-email,.choices,.switch{flex-wrap:wrap}
+.foot>div,.copy-email,.address,.feature-text{min-width:0;max-width:100%}
+.address,.case,.feature-text,.list-item,.editorial-card{overflow-wrap:anywhere}
+.role{margin-top:12px;max-width:45ch}
+.choices,.switch{display:flex;align-items:center;gap:6px 18px}
+.choices{margin-top:20px}
+.choices .case-link{margin:0}
+.try{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--green)}
+.try:hover{text-decoration:underline;text-underline-offset:4px}
+.jobfit .leadshot{width:94%;left:3%;top:6%}
+.fullcourt .leadshot{width:96%;left:2%;top:0}
+.switch{margin:16px 0 14px;border-bottom:1px solid var(--line)}
+.switch button{min-height:46px;padding:5px 2px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.switch button[aria-pressed=true]{color:var(--green);border-bottom-color:currentColor}
+.switch button:hover{color:var(--ink)}
+.switch:not([hidden])+.captures{display:block;margin:0;padding:0;border:0}
+.switch+.portrait figure{margin:auto;max-width:min(100%,300px)}
+.switch+.captures figure{margin-inline:auto}
+@media(prefers-reduced-motion:no-preference){
+  .switch:not([hidden])+.captures figure:not([hidden]){animation:lang-in .18s ease-out}
+}
+@media(max-width:640px){
+  .choices{margin-top:12px;gap:4px 12px}
+  .role{font-size:15px;margin-top:8px}
+  .try{font-size:14px}
+  .opening>.art{aspect-ratio:1.7}
+}
+@media(max-width:370px){.bar{gap:4px;flex-wrap:wrap}.choices{align-items:flex-start;flex-direction:column}}
+.guide{max-width:680px}
+.guide h1{font-size:clamp(32px,4vw,52px);text-wrap:balance}
+.guide h2{font-size:1.45rem;margin-top:20px}
+.guide summary{cursor:pointer;font-weight:650;color:var(--green);min-height:44px;padding:10px 0}
+.guide figure{margin:32px auto;text-align:center}
+.guide img{max-width:100%;width:auto;height:auto;max-height:600px;border:1px solid var(--line);border-radius:12px}
+.guide figcaption{font-size:14px}
+@media(max-width:480px){
+  .switch[data-demo="glass-table"]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .switch[data-demo="glass-table"] button{text-align:left}
+}

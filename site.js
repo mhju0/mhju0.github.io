@@ -73,3 +73,44 @@
     });
   }
 })();
+
+(function () {
+  // Only fixed action names and public project IDs leave the component.
+  function signal(action, project) {
+    window.dispatchEvent(new CustomEvent('portfolio-action', { detail: { action: action, project: project } }));
+  }
+  var path = location.pathname.match(/\/p\/([a-z-]+)\.html$/);
+  var page = path ? path[1].replace(/^guide-/, '') : 'home';
+  var controls = document.querySelector('[data-demo]');
+  if (controls) {
+    var figures = controls.nextElementSibling.querySelectorAll('figure');
+    var buttons = controls.querySelectorAll('button');
+    function show(index) {
+      figures.forEach(function (figure, n) {
+        figure.hidden = index !== n;
+        buttons[n].setAttribute('aria-pressed', String(index === n));
+      });
+    }
+    if (buttons.length === figures.length) {
+      buttons.forEach(function (button, n) {
+        button.addEventListener('click', function () {
+          if (button.getAttribute('aria-pressed') === 'true') return;
+          show(n);
+          signal('compare', page);
+        });
+      });
+      show(0);
+      controls.hidden = false;
+    }
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('main a');
+    if (!link) return;
+    var match = link.pathname.match(/\/p\/([a-z-]+)\.html$/);
+    if (match && link.origin === location.origin) signal(match[1].startsWith('guide-') ? 'guide' : 'case', match[1].replace(/^guide-/, ''));
+    else if (link.origin !== location.origin) {
+      var action = link.hostname === 'github.com' ? 'code' : link.hostname === 'apps.apple.com' ? 'store' : 'product';
+      signal(action, link.closest('#jobfit') ? 'jobfit' : page);
+    }
+  });
+})();
