@@ -28,8 +28,9 @@ header nav a,.profiles a,.action,.back{display:inline-flex;align-items:center;mi
 header nav .duo{justify-items:center;white-space:nowrap}
 .wordmark{display:inline-flex;align-items:center;min-height:44px;font-weight:730;letter-spacing:-.035em;font-size:1.25rem;white-space:nowrap}
 .wordmark i{width:13px;height:13px;background:var(--green);border-radius:4px;transform:rotate(-12deg);margin-right:10px}
-.language{font-weight:650;color:var(--green)}
+.language{min-width:44px;justify-content:center;font-weight:650;color:var(--green)}
 .theme{display:inline-grid;place-items:center;flex:none;background:transparent;color:var(--ink);border:0;border-radius:50%;width:44px;height:44px;font-size:1.25rem;cursor:pointer}
+.theme:disabled,.copy-label:disabled{visibility:hidden}
 .theme:hover{background:var(--line)}
 .theme:focus-visible{outline-offset:2px}
 
@@ -47,6 +48,9 @@ header nav .duo{justify-items:center;white-space:nowrap}
 .art{aspect-ratio:1.84;background:linear-gradient(128deg,color-mix(in srgb,var(--tint),white 32%),var(--tint));border-radius:19px;position:relative;overflow:hidden;isolation:isolate}
 :root[data-theme=dark] .art{background:linear-gradient(125deg,color-mix(in srgb,var(--tint),#26332c 48%),color-mix(in srgb,var(--tint),#17211b 65%))}
 .art img{position:absolute;display:block;height:auto;box-shadow:0 8px 24px #25382d2e}
+.unavailable,.opening .failed img{display:none}
+.opening .failed{display:grid;place-items:center;padding:1rem;text-align:center;overflow-wrap:anywhere}
+.failed .unavailable{display:block;background:var(--paper);padding:8px 12px;border-radius:10px}
 .browser .leadshot{width:88%;left:6%;top:10%;border-radius:7px}
 .jobfit .leadshot{width:94%;left:3%;top:6%}
 .jobfit .inset{right:6%;width:21%;top:19%;border:3px solid #23362c;border-radius:13px}
@@ -86,12 +90,15 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 :root[data-theme=dark] footer{background:#1b241f}
 .foot{padding:38px 0 50px;display:flex;justify-content:space-between;align-items:center;gap:18px}
 .foot h2{font-size:1.25rem}
-.copy-email{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0;background:transparent;color:var(--ink);border:0;font:inherit;cursor:pointer;text-align:left}
+.copy-email{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0;background:transparent;color:var(--ink);border:0;font:inherit;text-align:left}
+.copy-email:has(:enabled){cursor:pointer}
 .copy-email,.copy-email *{text-decoration:none}
 .copy-email .address{user-select:all;text-wrap:balance}
-.copy-label{padding:4px 9px;background:var(--paper);border:1px solid var(--line);border-radius:7px;color:var(--green);font-size:0.8125rem;font-weight:650}
+.copy-label{font:inherit;cursor:pointer;min-height:44px;padding:4px 9px;background:var(--paper);border:1px solid var(--line);border-radius:7px;color:var(--green);font-size:0.8125rem;font-weight:650}
 .copy-email:hover .copy-label{border-color:var(--green)}
-.copy-status{display:block;color:var(--muted);font-size:0.8125rem;min-height:1.5em}
+.feedback{display:grid;color:var(--muted);font-size:0.8125rem;overflow-wrap:anywhere}
+.feedback span{grid-area:1/1}
+.feedback [aria-hidden]{visibility:hidden}
 .profiles{gap:8px;flex-wrap:wrap}
 .profiles a{--on-icon:var(--paper);gap:8px;border:1px solid var(--line);border-radius:28px;padding:4px 13px;font-size:0.875rem}
 .profiles svg{width:18px;height:18px}
@@ -115,7 +122,7 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 .captures a{display:block}
 .captures a:focus-visible{outline-offset:3px}
 .captures img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.portrait figure{max-width:265px;justify-self:center}
+.portrait figure{width:min(100%,265px);justify-self:center}
 .captures figcaption{font-size:0.875rem;margin-top:7px}
 .workflow p{margin-bottom:12px}
 
@@ -193,12 +200,17 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 .try{display:inline-flex;align-items:center;min-height:44px;font-size:0.9375rem;font-weight:600;color:var(--green)}
 .try:hover{text-decoration:underline;text-underline-offset:4px}
 .switch{margin:16px 0 14px;border-bottom:1px solid var(--line)}
-.switch button{max-width:100%;min-height:46px;padding:5px 2px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.switch :is(a,button){display:inline-flex;align-items:center;justify-content:center;text-align:center;word-break:keep-all;min-width:44px;max-width:100%;min-height:46px;padding:5px 2px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
 .switch button[aria-pressed=true]{color:var(--green);border-bottom-color:currentColor}
-.switch button:hover{color:var(--ink)}
-.switch:not([hidden])+.captures{display:block;margin:0;padding:0;border:0}
+.switch :is(a,button):hover{color:var(--ink)}
+.switch+.captures{grid-template-columns:minmax(0,1fr);margin:0;padding:0;border:0}
+.switch+.captures figure{width:100%;min-width:0;align-self:center;scroll-margin-top:8rem}
+/* Older browsers retain a vertical list of linked, captioned screenshots. */
+@supports selector(:has(*)){
+  .switch:has(a)+.captures figure:not(:first-child,:target),
+  .switch:has(a)+.captures:has(:target) figure:first-child:not(:target){display:none}
+}
 .switch+.portrait figure{margin:auto;max-width:min(100%,300px)}
-.switch+.captures figure{margin-inline:auto}
 @media(prefers-reduced-motion:no-preference){
   .switch.changed+.captures figure:not([hidden]){animation:lang-in .15s ease-out}
 }
@@ -215,6 +227,6 @@ footer{border-top:1px solid var(--line);background:#f1f4ef}
 .guide img{max-width:100%;width:auto;height:auto;max-height:600px;border:1px solid var(--line);border-radius:12px}
 .guide figcaption{font-size:0.875rem;margin-top:7px}
 @media(max-width:480px){
-  .switch[data-demo="glass-table"]:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:0 12px}
-  .switch[data-demo="glass-table"] button{text-align:left}
+  .switch[data-demo="glass-table"]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:0 12px}
+  .switch[data-demo="glass-table"] :is(a,button){text-align:left;justify-content:flex-start}
 }
